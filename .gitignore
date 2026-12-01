@@ -1,33 +1,17 @@
-﻿# Personal puzzle inputs
-input*.txt
-inputs/
-*.input
+﻿# Ignore everything by default
+*
 
-# Compiled binaries
-*.exe
-*.obj
-*.o
-*.pdb
-*.ilk
-build/
-target/
-bin/
+# Allow directories
+!*/
 
-# Temporary files
-*.tmp
-*.log
+# Repository files
+!/.gitignore
+!/README.md
+!.gitkeep
 
-# Credentials
-.env
-.env.*
-.session
+# PL/I solutions
+!/day[0-9][0-9]/*.pli
+!/day[0-9][0-9]/*.pl1
 
-# OS files
-.DS_Store
-Thumbs.db
-
-# Local VS Code configuration
+# Local configuration
 .vscode/
-
-# Local text files and puzzle examples
-*.txt

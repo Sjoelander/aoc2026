@@ -1,0 +1,58 @@
+DAY01: PROC OPTIONS(MAIN);
+
+   DCL FREQUENCY(0:999) FIXED BIN(31) INIT((*)0);
+   DCL ID FIXED BIN(31) INIT(0);
+   DCL INPUT_FILE FILE STREAM INPUT;
+   DCL EOF BIT(1) INIT('0'B);
+
+   ON ENDFILE(INPUT_FILE) EOF = '1'B;
+
+   OPEN FILE(INPUT_FILE) TITLE('input.txt');
+
+   DO WHILE(EOF = '0'B);
+      GET FILE(INPUT_FILE) LIST(ID);
+
+      IF EOF = '0'B THEN
+         FREQUENCY(ID) = FREQUENCY(ID) + 1;
+   END;
+
+   CLOSE FILE(INPUT_FILE);
+
+   PUT SKIP LIST('PART ONE:', SOLVE(1));
+   PUT SKIP LIST('PART TWO:', SOLVE(-1));
+
+   SOLVE: PROC(DIRECTION) RETURNS(FIXED BIN(31));
+
+      DCL DIRECTION FIXED BIN(31);
+      DCL WORK(0:999) FIXED BIN(31);
+      DCL (I, J, BEST, SCORE, BEST_SCORE) FIXED BIN(31) INIT(0);
+      DCL ANSWER FIXED BIN(31) INIT(1);
+
+      WORK = FREQUENCY;
+
+      DO I = 1 TO 3;
+         BEST = -1;
+
+         DO J = LBOUND(WORK) TO HBOUND(WORK);
+            IF WORK(J) > 0 THEN DO;
+               SCORE = WORK(J) * DIRECTION;
+
+               IF BEST = -1 | SCORE > BEST_SCORE THEN DO;
+                  BEST = J;
+                  BEST_SCORE = SCORE;
+               END;
+            END;
+         END;
+
+         IF BEST = -1 THEN
+            RETURN(-1);
+
+         ANSWER = ANSWER * BEST;
+         WORK(BEST) = 0;
+      END;
+
+      RETURN(ANSWER);
+
+   END SOLVE;
+
+END DAY01;
