@@ -1,9 +1,4 @@
-﻿# Advent of Code 2026
+# Advent of Code 2026
 
-Solutions written in PL/I using my own PLIW compiler.
-
-## Compiler
-
-https://github.com/Sjoelander/pliw
-
-Personal puzzle inputs are excluded from version control.
+My Advent of Code solutions written in PL/I,
+compiled using my own native PL/I compiler, PLIW.

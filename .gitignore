@@ -25,3 +25,9 @@ bin/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local VS Code configuration
+.vscode/
+
+# Local text files and puzzle examples
+*.txt
