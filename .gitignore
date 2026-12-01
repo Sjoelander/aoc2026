@@ -1,0 +1,27 @@
+﻿# Personal puzzle inputs
+input*.txt
+inputs/
+*.input
+
+# Compiled binaries
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+build/
+target/
+bin/
+
+# Temporary files
+*.tmp
+*.log
+
+# Credentials
+.env
+.env.*
+.session
+
+# OS files
+.DS_Store
+Thumbs.db
