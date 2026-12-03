@@ -1,0 +1,75 @@
+DAY02: PROC OPTIONS(MAIN);
+
+   DCL COLORS CHAR(6) INIT('roygbv');
+   DCL LINE CHAR(32767) VARYING INIT('');
+   DCL FREQUENCY(6) FIXED BIN(31) INIT((*)0);
+   DCL INPUT_FILE FILE STREAM INPUT;
+   DCL EOF BIT(1) INIT('0'B);
+
+   DCL CURRENT_POS FIXED BIN(31) INIT(1);
+   DCL (I, NEXT_POS) FIXED BIN(31);
+   DCL (PART_ONE, PART_TWO) FIXED BIN(63) INIT(0);
+
+   ON ENDFILE(INPUT_FILE) EOF = '1'B;
+   OPEN FILE(INPUT_FILE) TITLE('input.txt');
+
+   /* PART ONE */
+
+   DO WHILE(EOF = '0'B);
+      GET FILE(INPUT_FILE) EDIT(LINE)(SKIP,V);
+
+      IF EOF = '1'B THEN LEAVE;
+
+      DO I = 1 TO LENGTH(LINE);
+         NEXT_POS = INDEX(COLORS, SUBSTR(LINE,I,1));
+
+         FREQUENCY(NEXT_POS) = FREQUENCY(NEXT_POS) + 1;
+
+         PART_ONE = PART_ONE
+                  + DISTANCE(CURRENT_POS, NEXT_POS);
+
+         CURRENT_POS = NEXT_POS;
+      END;
+   END;
+
+   CLOSE FILE(INPUT_FILE);
+
+   /* PART TWO */
+
+   CURRENT_POS = 1;
+   NEXT_POS = 1;
+
+   DO I = 1 TO 6;
+      IF FREQUENCY(NEXT_POS) > 0 THEN DO;
+
+         PART_TWO = PART_TWO
+                  + DISTANCE(CURRENT_POS, NEXT_POS)
+                  + 6 * (FREQUENCY(NEXT_POS) - 1);
+
+         CURRENT_POS = NEXT_POS;
+      END;
+
+      NEXT_POS = NEXT_POS - 1;
+
+      IF NEXT_POS = 0 THEN
+         NEXT_POS = 6;
+   END;
+
+   PUT SKIP LIST('PART ONE:', PART_ONE);
+   PUT SKIP LIST('PART TWO:', PART_TWO);
+
+   DISTANCE: PROC(A, B) RETURNS(FIXED BIN(31));
+
+      DCL (A, B) FIXED BIN(31);
+      DCL D FIXED BIN(31);
+
+      D = B - A;
+
+      IF D <= 0 THEN
+         D = D + 6;
+
+      RETURN(D);
+
+   END DISTANCE;
+
+END DAY02;
